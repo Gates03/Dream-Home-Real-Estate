@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management - DreamHome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header with Navigation -->
+        <header>
+            <h1>👥 Staff Management</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a> > Staff Management
+            </nav>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Staff Addition Form - Calls POST /api/staff/hire -->
+            <section class="form-section">
+                <h2>Add New Staff</h2>
+                <!-- Form validates required fields: staffno, fname, lname, position, sex, dob, salary, branchno -->
+                <form id="staffForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="staffno">Staff Number:</label>
+                        <!-- Required field: Unique identifier for staff member -->
+                        <input type="text" id="staffno" name="staffno" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fname">First Name:</label>
+                        <!-- Required field: Staff member's first name -->
+                        <input type="text" id="fname" name="fname" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lname">Last Name:</label>
+                        <!-- Required field: Staff member's last name -->
+                        <input type="text" id="lname" name="lname" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="position">Position:</label>
+                        <!-- Required field: Job title/position -->
+                        <input type="text" id="position" name="position" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Gender:</label>
+                        <!-- Required field: Gender selection (M/F) -->
+                        <select id="sex" name="sex" required>
+                            <option value="">Select Gender</option>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth:</label>
+                        <!-- Required field: Date picker for birth date -->
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salary">Salary:</label>
+                        <!-- Required field: Decimal number for salary amount -->
+                        <input type="number" id="salary" name="salary" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branchno">Branch Number:</label>
+                        <!-- Required field: Must reference existing branch -->
+                        <input type="text" id="branchno" name="branchno" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephone">Telephone:</label>
+                        <!-- Optional field: Contact telephone number -->
+                        <input type="tel" id="telephone" name="telephone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile:</label>
+                        <!-- Optional field: Mobile phone number -->
+                        <input type="tel" id="mobile" name="mobile">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <!-- Optional field: Email address with validation -->
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <div class="form-actions">
+                        <!-- Submit button triggers staff.js to call POST /api/staff/hire -->
+                        <button type="submit" class="btn btn-primary">Add Staff</button>
+                        <button type="reset" class="btn btn-secondary">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Staff Update Form - Calls PUT /api/staff/update -->
+            <section class="form-section">
+                <h2>Update Staff Contact Info</h2>
+                <!-- Form allows partial updates - only sends non-empty fields -->
+                <form id="updateStaffForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="updateStaffno">Staff Number:</label>
+                        <!-- Required field: Identifies which staff member to update -->
+                        <input type="text" id="updateStaffno" name="staffno" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updateSalary">New Salary:</label>
+                        <!-- Optional field: New salary amount -->
+                        <input type="number" id="updateSalary" name="salary" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updateTelephone">New Telephone:</label>
+                        <!-- Optional field: Updated telephone number -->
+                        <input type="tel" id="updateTelephone" name="telephone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updateEmail">New Email:</label>
+                        <!-- Optional field: Updated email address -->
+                        <input type="email" id="updateEmail" name="email">
+                    </div>
+
+                    <div class="form-actions">
+                        <!-- Submit button triggers staff.js to call PUT /api/staff/update -->
+                        <button type="submit" class="btn btn-primary">Update Staff</button>
+                        <button type="reset" class="btn btn-secondary">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Staff Display Section - Shows data from GET /api/staff/all -->
+            <section class="list-section">
+                <h2>All Staff Members</h2>
+                <!-- Button triggers loadStaffList() function in staff.js -->
+                <button id="loadStaffBtn" class="btn btn-primary">Load Staff List</button>
+                <!-- Data table populated dynamically by JavaScript -->
+                <div id="staffList" class="data-table"></div>
+            </section>
+        </div>
+
+        <!-- Message Area - Shows success/error notifications -->
+        <div id="messageArea" class="message-area"></div>
+    </div>
+
+    <!-- JavaScript file handles all API calls and form processing -->
+    <script src="js/staff.js"></script>
+</body>
+</html>

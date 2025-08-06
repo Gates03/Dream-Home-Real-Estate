@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Management - DreamHome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header with Navigation -->
+        <header>
+            <h1>👤 Client Management</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a> > Client Management
+            </nav>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Client Addition Form - Calls POST /api/client/add -->
+            <section class="form-section">
+                <h2>Add New Client</h2>
+                <!-- Form validates required fields: clientno, fname, lname -->
+                <form id="clientForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="clientno">Client Number:</label>
+                        <!-- Required field: Unique identifier for client -->
+                        <input type="text" id="clientno" name="clientno" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fname">First Name:</label>
+                        <!-- Required field: Client's first name -->
+                        <input type="text" id="fname" name="fname" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lname">Last Name:</label>
+                        <!-- Required field: Client's last name -->
+                        <input type="text" id="lname" name="lname" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telno">Telephone:</label>
+                        <!-- Optional field: Contact telephone number -->
+                        <input type="tel" id="telno" name="telno">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="street">Street:</label>
+                        <!-- Optional field: Street address -->
+                        <input type="text" id="street" name="street">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City:</label>
+                        <!-- Optional field: City name -->
+                        <input type="text" id="city" name="city">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <!-- Optional field: Email address with validation -->
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preftype">Preferred Property Type:</label>
+                        <!-- Optional field: Type of property client prefers -->
+                        <input type="text" id="preftype" name="preftype">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxrent">Maximum Rent:</label>
+                        <!-- Optional field: Maximum rent client is willing to pay -->
+                        <input type="number" id="maxrent" name="maxrent" step="0.01">
+                    </div>
+
+                    <div class="form-actions">
+                        <!-- Submit button triggers clients.js to call POST /api/client/add -->
+                        <button type="submit" class="btn btn-primary">Add Client</button>
+                        <button type="reset" class="btn btn-secondary">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Client Update Form - Calls PUT /api/client/update -->
+            <section class="form-section">
+                <h2>Update Client Information</h2>
+                <!-- Form allows partial updates - only sends non-empty fields -->
+                <form id="updateClientForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="updateClientno">Client Number:</label>
+                        <!-- Required field: Identifies which client to update -->
+                        <input type="text" id="updateClientno" name="clientno" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updateTelno">New Telephone:</label>
+                        <!-- Optional field: Updated telephone number -->
+                        <input type="tel" id="updateTelno" name="telno">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updateEmail">New Email:</label>
+                        <!-- Optional field: Updated email address -->
+                        <input type="email" id="updateEmail" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updateMaxrent">New Maximum Rent:</label>
+                        <!-- Optional field: Updated maximum rent amount -->
+                        <input type="number" id="updateMaxrent" name="maxrent" step="0.01">
+                    </div>
+
+                    <div class="form-actions">
+                        <!-- Submit button triggers clients.js to call PUT /api/client/update -->
+                        <button type="submit" class="btn btn-primary">Update Client</button>
+                        <button type="reset" class="btn btn-secondary">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Client Display Section - Shows data from GET /api/client/all -->
+            <section class="list-section">
+                <h2>All Clients</h2>
+                <!-- Button triggers loadClientList() function in clients.js -->
+                <button id="loadClientsBtn" class="btn btn-primary">Load Client List</button>
+                <!-- Data table populated dynamically by JavaScript -->
+                <div id="clientList" class="data-table"></div>
+            </section>
+        </div>
+
+        <!-- Message Area - Shows success/error notifications -->
+        <div id="messageArea" class="message-area"></div>
+    </div>
+
+    <!-- JavaScript file handles all API calls and form processing -->
+    <script src="js/clients.js"></script>
+</body>
+</html>

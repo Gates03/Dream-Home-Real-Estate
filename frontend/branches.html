@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Management - DreamHome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header with Navigation -->
+        <header>
+            <h1>🏢 Branch Management</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a> > Branch Management
+            </nav>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Branch Addition Form - Calls POST /api/branch/add -->
+            <section class="form-section">
+                <h2>Add New Branch</h2>
+                <!-- Form validates all required fields: branchno, street, city, postcode -->
+                <form id="branchForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="branchno">Branch Number:</label>
+                        <!-- Required field: Unique identifier for branch -->
+                        <input type="text" id="branchno" name="branchno" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="street">Street:</label>
+                        <!-- Required field: Street address -->
+                        <input type="text" id="street" name="street" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City:</label>
+                        <!-- Required field: City name -->
+                        <input type="text" id="city" name="city" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postcode">Postal Code:</label>
+                        <!-- Required field: Postal/ZIP code -->
+                        <input type="text" id="postcode" name="postcode" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <!-- Submit button triggers branches.js to call POST /api/branch/add -->
+                        <button type="submit" class="btn btn-primary">Add Branch</button>
+                        <button type="reset" class="btn btn-secondary">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Branch Address Lookup - Calls GET /api/branch/address/:branchno -->
+            <section class="form-section">
+                <h2>Get Branch Address</h2>
+                <!-- Uses Oracle function get_branch_address_fn to format address -->
+                <form id="branchAddressForm" class="form-grid">
+                    <div class="form-group">
+                        <label for="searchBranchno">Branch Number:</label>
+                        <!-- Required field: Branch number to lookup -->
+                        <input type="text" id="searchBranchno" name="branchno" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <!-- Submit button triggers branches.js to call GET /api/branch/address/:branchno -->
+                        <button type="submit" class="btn btn-primary">Get Address</button>
+                    </div>
+                </form>
+                <!-- Results area populated by JavaScript with formatted address -->
+                <div id="branchAddressResult" class="result-area"></div>
+            </section>
+
+            <!-- Branch Display Section - Shows data from GET /api/branch/all -->
+            <section class="list-section">
+                <h2>All Branches</h2>
+                <!-- Button triggers loadBranchList() function in branches.js -->
+                <button id="loadBranchesBtn" class="btn btn-primary">Load Branch List</button>
+                <!-- Data table populated dynamically by JavaScript -->
+                <div id="branchList" class="data-table"></div>
+            </section>
+        </div>
+
+        <!-- Message Area - Shows success/error notifications -->
+        <div id="messageArea" class="message-area"></div>
+    </div>
+
+    <!-- JavaScript file handles all API calls and form processing -->
+    <script src="js/branches.js"></script>
+</body>
+</html>
